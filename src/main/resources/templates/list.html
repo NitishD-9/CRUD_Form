@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><title>User List</title></head>
+<body>
+<h2>User List</h2>
+<a href="/add">Add New</a>
+<table style="border: dotted; display: flex; flex-direction:row;
+text-align: center; margin:auto; background: beige;
+">
+
+  <tr><th>Name</th><th>Email</th><th>Age</th><th>Actions</th></tr>
+  <tr style="border: dotted; display: flex; flex-direction:row;
+text-align: center; margin:auto; background: burlywood; height: 50px;
+" th:each="user : ${userwa}">
+    <td th:text="${user.name}"></td>
+    <td th:text="${user.email}"></td>
+    <td th:text="${user.age}"></td>
+    <td>
+      <a th:href="@{'/edit/' + ${user.id}}">Edit</a>
+      <a th:href="@{'/delete/' + ${user.id}}">Delete</a>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
